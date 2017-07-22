@@ -27,7 +27,7 @@ PASS! The test passed.
 If the test were to fail, say because we expected a different status code, we'd get something like the following. The specific problem is described and Instaunit prints out the entire request and response to help with debugging the problem.
 
 ```
-[ brian@brooklyn:~/Development/Products/Instaunit/instaunit ] ./bin/instaunit example/test.yml 
+$ ./bin/instaunit example/test.yml 
 ====> test.yml (Some Example Tests)
 ----> GET https://www.google.com/
         #1 Unexpected status code:
