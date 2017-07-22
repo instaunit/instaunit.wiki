@@ -42,11 +42,7 @@ If the test were to fail, say because we expected a different status code, we'd 
       < Expires: -1
       < Cache-Control: private, max-age=0
       < Content-Type: text/html; charset=ISO-8859-1
-      < P3p: CP="This is not a P3P policy! See https://www.google.com/support/accounts/answer/151657?hl=en for more info."
-      < Set-Cookie: NID=108=tmwu4AtoqK-Zu6uJeDqFxvbzVO5wj7P5yDJLFyo8yJ56m_0dn4z-agDPfd8t2vizKL99kZebMNwE-4jH-1f6pEqGlb2YL-artLSXsALMf94XPVP3zieuXKHEDcQFCko_; expires=Sun, 21-Jan-2018 03:53:44 GMT; path=/; domain=.google.com; HttpOnly
-      < Alt-Svc: quic=":443"; ma=2592000; v="39,38,37,36,35"
       < Date: Sat, 22 Jul 2017 03:53:44 GMT
-      < Server: gws
       < X-Xss-Protection: 1; mode=block
       < X-Frame-Options: SAMEORIGIN
       < 
