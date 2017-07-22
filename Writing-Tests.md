@@ -1,4 +1,4 @@
-**Instaunit** allows you to write tests declaratively in a simple [YAML](https://en.wikipedia.org/wiki/YAML)-based document format by defining the request that it should make and the response it should expect.
+**Instaunit** allows you to write tests declaratively in a simple [YAML](https://en.wikipedia.org/wiki/YAML)-based document format. You simply define the request that it should make and the response it should expect.
 
 ## As simple as it gets
 At its simplest, a test only needs a couple elements to be useful.
