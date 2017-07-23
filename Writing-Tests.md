@@ -91,16 +91,14 @@ In order to perform test cases 2-4 we probably need the identifier that was assi
 ```yaml
 -
   id: user ❶
-  
   request:
     method: POST
     url: /users
-  entity: |
-    {
-      "email": "gw@whitehouse.gov",
-      "name": "George Washington"
-    }
-  
+    entity: |
+      {
+        "email": "gw@whitehouse.gov",
+        "name": "George Washington"
+      }
   response:
     status: 200
 
@@ -108,7 +106,6 @@ In order to perform test cases 2-4 we probably need the identifier that was assi
   request:
     method: GET
     url: /users/${user.response.value.id} ❷
-  
   response:
     status: 200
 ```
