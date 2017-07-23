@@ -24,7 +24,7 @@ Finished in 169.10156ms.
 PASS! The test passed.
 ```
 
-Hooray! We did it, guys.
+Hooray! We did it!
 
 ## A more complete example
 A real-world test will probably be more involved. Here's an example of a test case which uses every available property.
