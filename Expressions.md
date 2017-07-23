@@ -9,7 +9,7 @@ Expressions can be used to reference other test cases, the environment, or gener
 | `std.RandomString(n)` | Generate a random, alphanumeric string of length `n`. |
 | `std.RandomIdent()` | Generate a random, Docker-style identifier, in the form `adjective_name`; e.g., `frosty_hypatia`. |
 | `std.RandomFirstName()` | Obtain a random given/first name from a U.S. Social Security Administration list of common names. |
-| `std.RandomLastName()` | Obtain a random surname of a famous hacker or scientist (borrowed from the Docker set). |
+| `std.RandomLastName()` | Obtain a random surname of a famous hacker or scientist (using the list of names from Docker). |
 | `std.RandomPersonName()` | Obtain a random full person name. |
 | `std.RandomCompanyName()` | Generate a fake company name. |
 
