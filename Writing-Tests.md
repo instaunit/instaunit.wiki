@@ -1,6 +1,6 @@
 **Instaunit** allows you to write tests declaratively in a simple [YAML](https://en.wikipedia.org/wiki/YAML)-based document format. You simply define the request that it should make and the response it should expect.
 
-## As simple as it gets
+# As simple as it gets
 At its simplest, a test only needs a couple elements to be useful.
 
 ```yaml
@@ -26,7 +26,7 @@ PASS! The test passed.
 
 Hooray! We did it, guys.
 
-## A more complete example
+# A more complete example
 A real-world test will probably be more involved. Here's an example of a test case which uses every available property.
 
 ```yaml
