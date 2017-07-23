@@ -43,11 +43,11 @@ A real-world test will probably be more involved. Here's an example of a test ca
       password: secret
     format: application/json ❻
     entity: | ❼
-    		{
-    			"email": gw@whitehouse.gov",
-    			"name": "George Washington",
-    			"lies": 0
-    		}
+      {
+        "email": gw@whitehouse.gov",
+        "name": "George Washington",
+        "lies": 0
+      }
     
     
   response:
@@ -57,9 +57,9 @@ A real-world test will probably be more involved. Here's an example of a test ca
     format: application/json
     compare: semantic ❿
     entity: | ⓫
-    		{
-    			"name": "George Washington"
-    		}
+      {
+        "name": "George Washington"
+      }
 ```
 
 | # | Name | Description |
