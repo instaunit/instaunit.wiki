@@ -1,6 +1,6 @@
 **Instaunit** lets you write declarative tests for your Web services in a simple [YAML](https://en.wikipedia.org/wiki/YAML)-based document format. You define the request that it should make, the response it should expect, and Instaunit takes care of the rest.
 
-Instaunit supports a number of advanced features you'll want as you tests grow more sophisticated. In this guide we'll start with a very basic example and incrementally add features and complexity as we would for a real project.
+Instaunit supports a number of advanced features you'll want as your tests grow more sophisticated. In this guide we'll start with a very basic example and incrementally add features and complexity as we would for a real project.
 
 # Concepts
 
