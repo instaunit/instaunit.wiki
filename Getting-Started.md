@@ -6,22 +6,26 @@ Instaunit supports a number of advanced features you'll want as your tests grow 
 
 Instaunit is a command-line tool that takes a set of *Test Suites* (and some configuration) as input, executes those tests, and reports the results of those tests as output. While it can do a whole lot more – like mocking service endpoints, generating documentation, and interacting with Websockets – running tests and printing their results is the core of Instaunit.
 
-## Test Case
-A *Test Case* represents a single unit of work performed by Instaunit. More specifically it represents:
+### Test Case
+A *test case* represents a single unit of work performed by Instaunit. More specifically it represents:
 
 * An HTTP request that should be made,
 * The response that is expected from that request, and
 * Details about how the request and response should be interpreted.
 
-## Test Suite
-A *Test Suite* represents a set of Test Cases, their dependencies, setup and teardown tasks, and accompanying documentation. A Test Suite is defined in a single YAML file which encompasses this information. A Test Suite containing a single Test Case is, for practical purposes, the smallest unit of work Instaunit can process.
+### Test Suite
+A *test suite* represents a set of test cases, their dependencies, setup and teardown tasks, and accompanying documentation. A test suite is defined in a single YAML file which encompasses this information.
 
-## Mock Services
-Instaunit can be used to [mock](https://en.wikipedia.org/wiki/Mock_object) one or many services. These services are accessible by Test Cases that are running at the same time. You can define mock endpoints that will match routes and respond with canned responses to avoid dependencies on external services.
+A test suite containing a single test case is, for practical purposes, the minimal input Instaunit can process.
 
-# The Bare Minimum
+### Mock Services
+Instaunit can be used to [mock](https://en.wikipedia.org/wiki/Mock_object) services. These services are run in parallel with – and are accessible by – test cases. You can define mock endpoints that will match specific route patterns and respond with canned responses to avoid dependencies on external services.
 
-At its most basic, a test only needs a few lines to be useful. The following example will make a `GET` request to `https://www.google.com/` and expect a `200/Ok` status code on response.
+In fact, you can use mock services without even running any test cases. If Instaunit is invoked with only mock services and no tests it will run those services indefinitely so you can make requests against it manually.
+
+# A Super Basic Test Suite
+
+At its most basic, a test suite only needs a few lines to be useful. The following example will make a `GET` request to `https://www.google.com/`, expect a `200/Ok` status code on response, and report the results.
 
 ```yml
 -
@@ -34,4 +38,37 @@ At its most basic, a test only needs a few lines to be useful. The following exa
 
 Running the above produces output that looks something like this (albeit a bit more colorful):
 
+```
+$ instaunit tutorial.yml
+====> tutorial.yml
+----> GET https://www.google.com/
 
+Finished in 347.824911ms.
+
+ PASS!  The test passed.
+```
+
+## Using Relative URLs
+
+In practice, you probably don't want to use absolute URLs for your test endpoints as this would couple your tests too closely with a specific host. Test cases can use relative URLs instead of absolute ones, in which case they are resolved against the *base URL*, which can be set via the `-base-url` command line flag.
+
+We can modify our test so that it can be run against different hosts without changing its semantics:
+
+```yml
+-
+  request:
+    method: GET
+    url: /
+  response:
+    status: 200
+```
+
+```
+$ instaunit -base-url https://www.google.com tutorial.yml
+====> tutorial.yml
+----> GET /
+
+Finished in 347.824911ms.
+
+ PASS!  The test passed.
+```
