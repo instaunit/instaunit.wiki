@@ -28,7 +28,7 @@ Instaunit can manage one or more processes for the duration of your tests. Manag
 
 This can be used to start the service that is being tested before tests are run against it in a CI/CD environment. Managed processes can be defined globally via the `-exec` flag, or in specific test suites.
 
-# A Super Basic Test Suite
+# A Minimal Test Suite
 
 At its most basic, a test suite only needs a few lines to be useful. The following example will make a `GET` request to `https://www.google.com/`, expect a `200/Ok` status code on response, and report the results.
 
