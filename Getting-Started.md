@@ -1,27 +1,32 @@
-**Instaunit** lets you write declarative tests for your Web services in a simple [YAML](https://en.wikipedia.org/wiki/YAML)-based document format. You define the request that it should make, the response it should expect, and Instaunit takes care of the rest.
+**Instaunit** lets you write declarative integration tests for your Web services in a simple [YAML](https://en.wikipedia.org/wiki/YAML)-based document format. You define the request that it should make, the response it should expect, and Instaunit runs them. Using Instaunit to manage the repetitive details of executing requests and evaluating responses allows you to write tests faster and focus on the business logic of your services.
 
-Instaunit supports a number of advanced features you'll want as your tests grow more sophisticated. In this guide we'll start with a very basic example and incrementally add features and complexity as we would for a real project.
+Instaunit supports a variety of advanced features you'll want as your tests grow more sophisticated. In this guide we'll start with a very basic example and incrementally add features and complexity, as we would for a real project.
 
 # Concepts
 
-Instaunit is a command-line tool that takes a set of *Test Suites* (and some configuration) as input, executes those tests, and reports the results of those tests as output. While it can do a whole lot more – like mocking service endpoints, generating documentation, and interacting with Websockets – running tests and printing their results is the core of Instaunit.
+Instaunit is a command-line tool that takes a set of *test suites* (and some configuration) as input, executes the *test cases* defined in those suites, and reports their results as output. While it can do a whole lot more – like mocking service endpoints, generating documentation, and interacting with Websockets – running tests and printing their results is the core of Instaunit.
 
 ### Test Case
-A *test case* represents a single unit of work performed by Instaunit. More specifically it represents:
+A test case represents a single unit of work performed by Instaunit. More specifically it represents:
 
 * An HTTP request that should be made,
 * The response that is expected from that request, and
 * Details about how the request and response should be interpreted.
 
 ### Test Suite
-A *test suite* represents a set of test cases, their dependencies, setup and teardown tasks, and accompanying documentation. A test suite is defined in a single YAML file which encompasses this information.
+A test suite represents a set of test cases, their dependencies, setup and teardown tasks, and accompanying documentation. A test suite is defined in a single YAML file which encompasses this information.
 
 A test suite containing a single test case is, for practical purposes, the minimal input Instaunit can process.
 
 ### Mock Services
-Instaunit can be used to [mock](https://en.wikipedia.org/wiki/Mock_object) services. These services are run in parallel with – and are accessible by – test cases. You can define mock endpoints that will match specific route patterns and respond with canned responses to avoid dependencies on external services.
+Instaunit can be used to [mock](https://en.wikipedia.org/wiki/Mock_object) services. These services are run in parallel with – and are accessible by – test cases. You can define mock endpoints that will match specific route patterns and respond with canned responses to avoid dependencies on external services without having to write special testing code.
 
 In fact, you can use mock services without even running any test cases. If Instaunit is invoked with only mock services and no tests it will run those services indefinitely so you can make requests against it manually.
+
+### Managed Processes
+Instaunit can manage one or more processes for the duration of your tests. Managed processes are executed by Instaunit when starting up, inherit Instaunit's environment (unless explicitly overridden), and are interrupted when tests complete.
+
+This can be used to start the service that is being tested before tests are run against it in a CI/CD environment. Managed processes can be defined globally via the `-exec` flag, or in specific test suites.
 
 # A Super Basic Test Suite
 
