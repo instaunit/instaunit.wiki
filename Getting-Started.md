@@ -53,27 +53,57 @@ Finished in 347.824911ms.
  PASS!  The test passed.
 ```
 
-## Using Relative URLs
+## Making Improvements
 
-In practice, you probably don't want to use absolute URLs for your test endpoints as this would couple your tests too closely with a specific host. Test cases can use relative URLs instead of absolute ones, in which case they are resolved against the *base URL*, which can be set via the `-base-url` command line flag.
+### Using a Base URL
 
-We can modify our test so that it can be run against different hosts without changing its semantics:
+In practice, you probably don't want to use absolute URLs for your test endpoints as this would couple your tests too closely with a specific host. Test cases can use relative URLs instead of absolute ones, in which case relative paths are resolved against the *base URL*, which can be set via the `-base-url` command line flag.
+
+For example, a test that specifics the path `/users`, when run with the `-base-url` `http://localhost:9000/v1` will actually be run against the endpoint `http://localhost:9000/v1/users`.
+
+Absolute URLs in test cases (those which include a `scheme://`) will remain unchanged when using a base URL.
+
+### Headers
+
+Headers can be defined for both requests and responses in test cases. When defined for a request, the headers will be set on the request Instaunit makes. When defined for a response, the headers are expected to be set on the response; if they are not or they do not match the expected value, the test will fail.
+
+```yaml
+headers:
+  Content-Type: application/json
+  Accept: application/json
+```
+
+The `Content-Type` header, in particular, has special meaning when evaluating test cases semantically as it allows Instaunit to understand how it should interpret the response entities.
+
+### Using Authentication
+
+Many services require authentication and that is something we probably want to test. While we could define an `Authorization` header manually, Instaunit provides support for an [HTTP Basic Auth](https://en.wikipedia.org/wiki/Basic_access_authentication) property so you can just declare the username and password and Instaunit will build the necessary headers for you.
 
 ```yml
+basic-auth:
+  username: APIKEY
+  password: SECRET
+```
+
+The generated `Authorization` header will be merged with any other headers that have been defined for the request.
+
+### A More Complete Example
+
+```yml
+
 -
   request:
     method: GET
     url: /
+    basic-auth:
+      username: APIKEY
+      password: SECRET
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+  
   response:
     status: 200
-```
-
-```
-$ instaunit -base-url https://www.google.com tutorial.yml
-====> tutorial.yml
-----> GET /
-
-Finished in 347.824911ms.
-
- PASS!  The test passed.
+    headers:
+      Content-Type: application/json
 ```
