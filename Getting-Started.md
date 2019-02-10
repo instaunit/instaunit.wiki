@@ -138,7 +138,9 @@ Is not byte-for-byte identical to the following, even though they are semantical
 }
 ```
 
-Instaunit can interpret certain entity formats semantically to ignore these differences and compare the semantic result of the entities. Currently, only JSON entities support semantic comparison.
+Instaunit can interpret certain entity formats semantically to ignore these differences and compare the parsed result of the entities for differences. This also allows Instaunit to produce more meaningful errors at the field level rather than treating the entire entity as a unit.
+
+Currently, only JSON entities support semantic comparison.
 
 ### Using Semantic Comparison
 
