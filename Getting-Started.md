@@ -150,7 +150,7 @@ To compare entities semantically, we must instruct Instaunit to parse the entiti
 compare: semantic
 ```
 
-Instaunit must know what format it should interpret the entities as, so in order to use semantic comparisons the response must set the `Content-Type` header to a supported value; currently, `application/json`. Instaunit parses both the expected and actual responses as the same format.
+Instaunit must know what format it should interpret the entities as, so in order to use semantic comparisons the response must set the `Content-Type` header to a supported value and the test case must expect this header. Currently, `application/json` is the only supported content type. Instaunit parses both the expected and actual responses as the same format.
 
 In unusual cases, the response may omit a `Content-Type` or use a value that Instaunit does not understand. While this is probably best considered a bug in the service, Instaunit will nonetheless allow you to force the format entities are interpreted as by setting the `format` property to a content type.
 
