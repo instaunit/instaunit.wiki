@@ -87,10 +87,18 @@ basic-auth:
 
 The generated `Authorization` header will be merged with any other headers that have been defined for the request.
 
+### Entities
+
+In our minimal example there is a notable omission: we only check the response status code, we don't actually evaluate the content of the response. Both requests and responses may contain an `entity` property, which defines the entity that is sent with the request and, on response, the entity that is expected as a result.
+
+```yaml
+entity: |
+  {"status": "ok"}
+```
+
 ### A More Complete Example
 
 ```yml
-
 -
   request:
     method: GET
@@ -106,4 +114,8 @@ The generated `Authorization` header will be merged with any other headers that 
     status: 200
     headers:
       Content-Type: application/json
+    entity: |
+      {
+        "status": "ok"
+      }
 ```
