@@ -119,3 +119,67 @@ entity: |
         "status": "ok"
       }
 ```
+
+# Semantic Comparison
+
+By default, Instaunit will compare expected and actual response entities byte-for-byte to determine if they are equal. In some cases this is desired, however, in many cases it can introduces arbitrary, immaterial differences between what would otherwise be identical values.
+
+For example, two JSON entities might use slightly different formatting for whitespace which would cause them to be considered different when compared. For example:
+
+```json
+{"status":"ok"}
+```
+
+Is not byte-for-byte identical to the following, even though they are semantically identical.
+
+```json
+{
+  "status": "ok"
+}
+```
+
+Instaunit can interpret certain entity formats semantically to ignore these differences and compare the semantic result of the entities. Currently, only JSON entities support semantic comparison.
+
+### Using Semantic Comparison
+
+To compare entities semantically, we must instruct Instaunit to parse the entities and compare the results instead of the literal entity bodies. We do this by setting the `compare` property to `semantic`.
+
+```yaml
+compare: semantic
+```
+
+Instaunit must know what format it should interpret the entities as, so in order to use semantic comparisons the response must set the `Content-Type` header to a supported value; currently, `application/json`. Instaunit parses both the expected and actual responses as the same format.
+
+In unusual cases, the response may omit a `Content-Type` or use a value that Instaunit does not understand. While this is probably best considered a bug in the service, Instaunit will nonetheless allow you to force the format entities are interpreted as by setting the `format` property to a content type.
+
+```yaml
+compare: semantic
+format: application/json
+```
+
+The `format` property will override any value set in the `Content-Type` header for the purpose of semantic comparison. Again, this should only be used in unusual cases and a better solution to this problem is most likely to update your service to respond with correct headers.
+
+### An Example Using Semantic Comparison
+
+```yaml
+-
+  request:
+    method: GET
+    url: /
+    basic-auth:
+      username: APIKEY
+      password: SECRET
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+  
+  response:
+    status: 200
+    headers:
+      Content-Type: application/json
+    compare: semantic
+    entity: |
+      {
+        "status": "ok"
+      }
+```
