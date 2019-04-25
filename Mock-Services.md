@@ -35,7 +35,7 @@ You can refer to a more [complete example service configuration](https://github.
 
 ## Running a mock service
 
-Mock services can be run by providing the service configuration to the `-service` flag in the form:
+Mock services can be run by providing the path to the service configuration file and the address to bind the service to with the `-service` flag. This is specified in the following form:
 
 ```
 <bind_addr>=/path/to/service.mock.yml
@@ -47,7 +47,7 @@ For example, to bind the mock service to `localhost` on port `8000`, you would u
 localhost:8000=/path/to/service.mock.yml
 ```
 
-The full command will look like this:
+Or to bind to any interface on port `8000` you can use `:8000`. A full command to run a service would look like this:
 
 ```
 $ instaunit -service :8000=/path/to/service.mock.yml
