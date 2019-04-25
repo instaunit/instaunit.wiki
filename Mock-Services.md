@@ -1,4 +1,4 @@
-Instaunit can expose *mock services* for your programs to test against. Mock services are HTTP REST services that match preconfigured requests and respond with predefined responses.
+Instaunit run expose *mock services* for your programs to test against. Mock services are HTTP REST services that match preconfigured requests and respond with predefined responses.
 
 Mock services can be run in parallel with a test suite to allow your program to interact with them. In this case mock services are started before the test suite begins and are stopped after the test suite completes. You can also run mock services on their own, in which case Instaunit will run the services until it is manually interrupted.
 
