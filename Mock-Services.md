@@ -33,9 +33,9 @@ You can refer to a more [complete example service configuration](https://github.
       }
 ```
 
-## Running a mock service
+## Running mock services
 
-Mock services can be run by providing the path to the service configuration file and the address to bind the service to with the `-service` flag. This is specified in the following form:
+One or more mock services can be run by providing the path to the service configuration file and the address to bind the service to via the `-service` flag. A service is specified in the following form:
 
 ```
 <bind_addr>=/path/to/service.mock.yml
@@ -47,10 +47,13 @@ For example, to bind the mock service to `localhost` on port `8000`, you would u
 localhost:8000=/path/to/service.mock.yml
 ```
 
-Or to bind to any interface on port `8000` you can use `:8000`. A full command to run a service would look like this:
+If you don't want to bind to a specific interface, you can bind to any interface on a port by omitting the interface component, as in: `:8000`. You can provide the `-service` flag repeatedly to start a number of services in parallel bound to different addresses.
+
+A full command to run a service would look like this:
 
 ```
-$ instaunit -service :8000=/path/to/service.mock.yml
-----> Service :8000 (/path/to/service.mock.yml)
+$ instaunit -service :8001=/path/to/service1.mock.yml -service :8002=/path/to/service2.mock.yml
+----> Service :8001 (/path/to/service1.mock.yml)
+----> Service :8002 (/path/to/service2.mock.yml)
 ====> No tests; running services until we're interrupted...
 ```
