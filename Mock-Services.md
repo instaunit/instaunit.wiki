@@ -49,7 +49,7 @@ localhost:8000=/path/to/service.mock.yml
 
 If you don't want to bind to a specific interface, you can bind to any interface on a port by omitting the interface component, as in: `:8000`. You can provide the `-service` flag repeatedly to start a number of services in parallel bound to different addresses.
 
-A full command to run a service would look like this:
+A full command to run two services would look like this:
 
 ```
 $ instaunit -service :8001=/path/to/service1.mock.yml -service :8002=/path/to/service2.mock.yml
