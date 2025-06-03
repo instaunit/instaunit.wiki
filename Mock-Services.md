@@ -1,11 +1,11 @@
-Instaunit can run *mock services* for your programs to test against. **Mock services are HTTP REST services that match preconfigured requests and respond with predefined responses**.
+Instaunit can run *mock services* for your programs to test against. Mock services are HTTP REST services that are defined declaratively. Endpoints in a service match request patterns and respond with predefined responses. These response can include dynamic elements obtained from the request or the system.
 
-Mock services can be run in parallel with a test suite to allow your program to interact with them. In this case your mock services are started before the test suite begins and are stopped after the test suite completes.
+## Running mock services
+One or more services may be run in parallel with a test suite to allow your program to interact with them, replacing dependencies on actual services that your program would use under non-testing circumstances. In this case, your mock services are started before the test suite begins and are stopped after the test suite completes.
 
-You can also run mock services on their own, in which case Instaunit will run the services indefinitely, until it is manually interrupted.
+You can also one or more run mock services on their own so that another program can interact with them outside the context of a test suite. In this case Instaunit will run the services indefinitely, until it is manually interrupted.
 
 # An example mock service
-
 Like test suites, mock services are defined by a YAML-based configuration format. By convention, mock services are defined in a file with the extension `*.mock.yaml`.
 
 You can refer to a more [complete example service configuration](https://github.com/instaunit/instaunit/blob/master/example/mock.yml) in the `/examples` directory.
@@ -51,11 +51,16 @@ localhost:8000=/path/to/service.mock.yml
 
 If you don't want to bind to a specific interface, you can bind to any interface on a port by omitting the interface component, as in: `:8000`. You can provide the `-service` flag repeatedly to start a number of services in parallel bound to different addresses.
 
-A full command to run two services would look like this:
+You can try running a mock service by using an example from the root of this repo:
 
-```
-$ instaunit -service :8001=/path/to/service1.mock.yml -service :8002=/path/to/service2.mock.yml
-----> Service :8001 (/path/to/service1.mock.yml)
-----> Service :8002 (/path/to/service2.mock.yml)
-====> No tests; running services until we're interrupted...
+```sh
+$ instaunit --service :9090=example/mock.yml --base-url 'http://localhost:9090' example/client.yml
+----> Service :9090 (example/mock.yml)
+====> client.yml
+----> GET http://localhost:9090/projects/xZPaRnVL9m/detail (expect: 200/OK) @ client.yml:11
+----> POST http://localhost:9090/users/6sfhosWjgv?admin=true&pretty=true (expect: 200/OK) @ client.yml:32
+
+Finished in 5.846875ms.
+
+PASS! All 2 tests passed.
 ```
