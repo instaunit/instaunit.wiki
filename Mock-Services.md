@@ -1,4 +1,4 @@
-Instaunit can run *mock services* for your programs to test against. Mock services are HTTP REST services that are defined declaratively. Endpoints in a service match request patterns and respond with predefined responses. These response can include dynamic elements obtained from the request or the system.
+Instaunit can run *mock services* for your programs to test against. Mock services are just declarative HTTP REST services that are used to replace an actual dependency with a minimal, deterministic version of it for testing. Endpoints in a mock service match request patterns and respond with predefined responses. These response can include dynamic elements obtained from the request or the system.
 
 ## Running mock services
 One or more services may be run in parallel with a test suite to allow your program to interact with them, replacing dependencies on actual services that your program would use under non-testing circumstances. In this case, your mock services are started before the test suite begins and are stopped after the test suite completes.
@@ -6,9 +6,7 @@ One or more services may be run in parallel with a test suite to allow your prog
 You can also one or more run mock services on their own so that another program can interact with them outside the context of a test suite. In this case Instaunit will run the services indefinitely, until it is manually interrupted.
 
 # An example mock service
-Like test suites, mock services are defined by a YAML-based configuration format. By convention, mock services are defined in a file with the extension `*.mock.yaml`.
-
-You can refer to a more [complete example service configuration](https://github.com/instaunit/instaunit/blob/master/example/mock.yml) in the `/examples` directory.
+Like test suites, mock services are defined by a YAML-based configuration format. The following example illustrates the basic elements of a mock service. Refer to [`example/mock.yml`](https://github.com/instaunit/instaunit/blob/master/example/mock.yml) in this repo for a more complete example that illustrates the various capabilities of mock services.
 
 ```yaml
 # A mock endpoint that will respond for: `(GET|POST) /projects/*/detail`
